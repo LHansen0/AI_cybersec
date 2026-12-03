@@ -1,0 +1,186 @@
+{
+  "dataset": {
+    "train": 49413,
+    "val": 10588,
+    "test": 10589,
+    "seen_families": 14,
+    "seen_dga": 30590,
+    "benign_main": 40000,
+    "unseen": [
+      {
+        "family": "bumblebee",
+        "n": 1000.0
+      },
+      {
+        "family": "nymaim2",
+        "n": 1000.0
+      },
+      {
+        "family": "tinba",
+        "n": 1000.0
+      },
+      {
+        "family": "zloader",
+        "n": 1000.0
+      }
+    ],
+    "crux_snapshot": "2026-10",
+    "dga_commit": "0faef452d267a62a94124ef2806bc4a72e0913bd"
+  },
+  "test_results_thr0.5": {
+    "Random Forest": {
+      "accuracy": 0.9210501463783172,
+      "precision": 0.9275461380724539,
+      "recall": 0.8871213772063631,
+      "f1": 0.906883492982847,
+      "fpr": 0.053,
+      "fnr": 0.11287862279363696,
+      "roc_auc": 0.9782742245950461,
+      "tp": 4071,
+      "fp": 318,
+      "tn": 5682,
+      "fn": 518
+    },
+    "CNN+LSTM": {
+      "accuracy": 0.9261497780715837,
+      "precision": 0.9335003416078342,
+      "recall": 0.8932229243843974,
+      "f1": 0.9129175946547884,
+      "fpr": 0.048666666666666664,
+      "fnr": 0.10677707561560253,
+      "roc_auc": 0.9795023243989248,
+      "tp": 4099,
+      "fp": 292,
+      "tn": 5708,
+      "fn": 490
+    }
+  },
+  "operational_fpr_0.1pct": {
+    "Random Forest": {
+      "threshold": 0.9966666676666667,
+      "test_recall": 0.48485508825452167,
+      "test_fpr": 0.0005,
+      "test_precision": 0.998653500897666,
+      "unseen_recall": 0.41125,
+      "charbot_recall": 0.005
+    },
+    "CNN+LSTM": {
+      "threshold": 0.9929961572156677,
+      "test_recall": 0.5515362824144694,
+      "test_fpr": 0.0005,
+      "test_precision": 0.9988161010260458,
+      "unseen_recall": 0.433,
+      "charbot_recall": 0.007
+    }
+  },
+  "unseen_families": [
+    {
+      "family": "bumblebee",
+      "dga_type": "arithmetic",
+      "n": 1000.0,
+      "RF recall": 0.033,
+      "CNN+LSTM recall": 0.219
+    },
+    {
+      "family": "nymaim2",
+      "dga_type": "dictionary",
+      "n": 1000.0,
+      "RF recall": 0.092,
+      "CNN+LSTM recall": 0.06
+    },
+    {
+      "family": "tinba",
+      "dga_type": "arithmetic",
+      "n": 1000.0,
+      "RF recall": 0.988,
+      "CNN+LSTM recall": 0.973
+    },
+    {
+      "family": "zloader",
+      "dga_type": "arithmetic",
+      "n": 1000.0,
+      "RF recall": 1.0,
+      "CNN+LSTM recall": 0.999
+    }
+  ],
+  "charbot": {
+    "n": 2000,
+    "RF recall": 0.1185,
+    "CNN+LSTM recall": 0.1305
+  },
+  "adversarial_training": {
+    "charbot_recall_before": 0.1185,
+    "charbot_recall_after": 0.5425,
+    "test_fpr_before": 0.053,
+    "test_fpr_after": 0.07266666666666667,
+    "test_recall_before": 0.8871213772063631,
+    "test_recall_after": 0.8888646764000872
+  },
+  "speed": {
+    "Random Forest": {
+      "train_s": 9.110249757766724,
+      "infer_10k_s": 0.92622971534729,
+      "ms_per_domain": 0.09262297153472901
+    },
+    "CNN+LSTM": {
+      "train_s": 220.4507131576538,
+      "infer_10k_s": 1.0184755325317383,
+      "ms_per_domain": 0.10184755325317382
+    }
+  },
+  "fpr_by_tld": [
+    {
+      "tld": "in",
+      "n": 117,
+      "RF_FPR": 0.11965811965811966,
+      "DL_FPR": 0.05982905998826027
+    },
+    {
+      "tld": "net",
+      "n": 213,
+      "RF_FPR": 0.07981220657276995,
+      "DL_FPR": 0.061032865196466446
+    },
+    {
+      "tld": "br",
+      "n": 167,
+      "RF_FPR": 0.059880239520958084,
+      "DL_FPR": 0.0359281450510025
+    },
+    {
+      "tld": "com",
+      "n": 2836,
+      "RF_FPR": 0.05853314527503526,
+      "DL_FPR": 0.05782792717218399
+    },
+    {
+      "tld": "org",
+      "n": 168,
+      "RF_FPR": 0.047619047619047616,
+      "DL_FPR": 0.065476194024086
+    },
+    {
+      "tld": "de",
+      "n": 111,
+      "RF_FPR": 0.036036036036036036,
+      "DL_FPR": 0.0
+    },
+    {
+      "tld": "ru",
+      "n": 109,
+      "RF_FPR": 0.01834862385321101,
+      "DL_FPR": 0.0458715595304966
+    },
+    {
+      "tld": "jp",
+      "n": 153,
+      "RF_FPR": 0.013071895424836602,
+      "DL_FPR": 0.026143791154026985
+    }
+  ],
+  "versions": {
+    "python": "3.13.18",
+    "sklearn": "1.9.1",
+    "tensorflow": "2.21.0"
+  }
+}

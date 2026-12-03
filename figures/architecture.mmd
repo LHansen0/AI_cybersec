@@ -1,0 +1,11 @@
+%%{init: {"flowchart": {"htmlLabels": true, "nodeSpacing": 30, "rankSpacing": 40}, "themeVariables": {"fontSize": "15px"}}}%%
+flowchart LR
+    A["<b>1. Data Collection</b><br/>DNS resolver logs:<br/>domain, client IP, time,<br/>NXDOMAIN response"]
+    B["<b>2. Data Preprocessing</b><br/>Extract registrable label<br/>(Public Suffix List)<br/>Allowlist / cache filter<br/>Features (RF) or<br/>character encoding (DL)"]
+    C["<b>3. AI Model</b><br/>Random Forest +<br/>char CNN+LSTM<br/>Combined score,<br/>threshold tuned for<br/>FPR ≤ 0.1%"]
+    D["<b>4. Threat Detection</b><br/>Per-host aggregation:<br/>many suspicious or<br/>NXDOMAIN lookups<br/>in a short window"]
+    E["<b>5. Alert / Decision</b><br/>SIEM alert with score<br/>and top features<br/>High confidence: sinkhole<br/>Otherwise: analyst triage"]
+    T["<b>Offline training</b><br/>DGA samples + CrUX benign<br/>+ analyst-confirmed labels<br/>Regular retraining"]
+    A --> B --> C --> D --> E
+    E -. "analyst feedback" .-> T
+    T -. "updated models" .-> C

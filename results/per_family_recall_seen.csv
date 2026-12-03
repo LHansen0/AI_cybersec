@@ -1,0 +1,15 @@
+family,dga_type,n,RF recall,CNN+LSTM recall
+suppobox,dictionary,375.0,0.432,0.6613
+gozi,dictionary,375.0,0.6027,0.7333
+symmi,arithmetic,375.0,0.872,0.7947
+pykspa,arithmetic,375.0,0.912,0.8427
+simda,arithmetic,150.0,0.9133,0.9867
+locky,arithmetic,375.0,0.92,0.8747
+kraken,arithmetic,164.0,0.9573,0.9024
+dircrypt,arithmetic,375.0,0.9813,0.9547
+necurs,arithmetic,375.0,0.9813,0.9547
+qakbot,arithmetic,375.0,0.9867,0.968
+ramnit,arithmetic,375.0,0.992,0.984
+corebot,arithmetic,375.0,0.9947,0.9813
+murofet,arithmetic,375.0,0.9973,0.992
+banjori,arithmetic,150.0,1.0,1.0
